@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142746">
+  <title>Opportunity Hub — возможности для учеников</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('home'); return false;">
+      <span class="brand-icon">O</span>
+      <span>Opportunity<span class="brand-light">Hub</span>
+        <small>STUDENT OPPORTUNITIES</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="school-label">SCHOOL COMMUNITY</span>
+      <button class="btn btn-light" onclick="showPage('profile')">
+        Мой профиль
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="nav-heading">МЕНЮ</p>
+      <button class="nav-item active" data-page="home"
+        onclick="showPage('home')">⌂ Главная</button>
+      <button class="nav-item" data-page="catalog"
+        onclick="showPage('catalog')">▦ Каталог программ</button>
+      <button class="nav-item" data-page="deadlines"
+        onclick="showPage('deadlines')">◷ Дедлайны</button>
+      <button class="nav-item" data-page="collections"
+        onclick="showPage('collections')">✦ Подборки программ</button>
+      <button class="nav-item" data-page="portfolio"
+        onclick="showPage('portfolio')">▤ Портфолио</button>
+      <button class="nav-item" data-page="profile"
+        onclick="showPage('profile')">♙ Мой профиль</button>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <strong>Твоё будущее начинается здесь</strong>
+          <p>Открывай возможности, развивай навыки и создавай своё портфолио.</p>
+        </div>
+        <button class="nav-item" data-page="admin"
+          onclick="showPage('admin')">⚙ Управление программами</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="page-home" class="page">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="eyebrow">YOUR NEXT OPPORTUNITY</span>
+            <h1>Твои возможности.<br>Твоё будущее.</h1>
+            <p>Находи программы, участвуй в проектах и создавай портфолио,
+              которым будешь гордиться.</p>
+            <button class="btn btn-yellow"
+              onclick="showPage('catalog')">Найти возможности →</button>
+          </div>
+          <div class="hero-decoration">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-star">✦</div>
+            <div class="hero-caption">LEARN. EXPLORE. GROW.</div>
+          </div>
+        </div>
+
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow dark-eyebrow">YOUR DASHBOARD</p>
+            <h2>Твой центр возможностей</h2>
+            <p class="muted">Всё важное для твоего развития — в одном месте.</p>
+          </div>
+          <span class="date-chip" id="today"></span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon blue-icon">▦</span>
+            <p>Доступно программ</p>
+            <strong id="stat-programs">0</strong>
+            <small>В каталоге</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon yellow-icon">◷</span>
+            <p>Скоро дедлайны</p>
+            <strong id="stat-deadlines">0</strong>
+            <small>В сохранённых программах</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green-icon">✓</span>
+            <p>Завершено</p>
+            <strong id="stat-completed">0</strong>
+            <small>В твоём портфолио</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon purple-icon">♡</span>
+            <p>Избранное</p>
+            <strong id="stat-saved">0</strong>
+            <small>Сохранённые программы</small>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Ближайшие дедлайны</h2>
+            <p class="muted">Не упусти свою возможность.</p>
+          </div>
+          <button class="text-link" onclick="showPage('deadlines')">
+            Все дедлайны →
+          </button>
+        </div>
+        <div id="home-deadlines" class="program-list"></div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Рекомендуем тебе</h2>
+            <p class="muted">Начни с возможностей, которые тебе интересны.</p>
+          </div>
+          <button class="text-link" onclick="showPage('catalog')">
+            Весь каталог →
+          </button>
+        </div>
+        <div id="home-programs" class="program-grid"></div>
+      </section>
+
+      <section id="page-catalog" class="page hidden">
+        <div class="page-heading">
+          <p class="eyebrow dark-eyebrow">EXPLORE OPPORTUNITIES</p>
+          <h1>Каталог программ</h1>
+          <p class="muted">Конкурсы, исследования, олимпиады и многое другое.</p>
+        </div>
+        <div class="filters">
+          <input id="search" type="search"
+            placeholder="Поиск по названию, теме или организатору...">
+          <select id="category-filter">
+            <option value="">Все направления</option>
+            <option value="Research">Исследования</option>
+            <option value="Competition">Конкурсы</option>
+            <option value="Olympiad">Олимпиады</option>
+            <option value="Scholarship">Гранты и стипендии</option>
+            <option value="Internship">Стажировки</option>
+            <option value="Summer school">Летние школы</option>
+            <option value="Volunteering">Волонтёрство</option>
+          </select>
+          <select id="format-filter">
+            <option value="">Любой формат</option>
+            <option value="Online">Онлайн</option>
+            <option value="Offline">Очно</option>
+            <option value="Hybrid">Гибридный</option>
+          </select>
+          <select id="grade-filter">
+            <option value="">Все классы</option>
+            <option value="7-9">7–9 классы</option>
+            <option value="10-11">10–11 классы</option>
+            <option value="7-11">7–11 классы</option>
+          </select>
+        </div>
+        <div class="catalog-meta">
+          <span id="catalog-count">0 программ</span>
+          <span class="muted">Данные демонстрационные</span>
+        </div>
+        <div id="catalog-programs" class="program-grid"></div>
+        <div id="empty-catalog" class="empty-state hidden">
+          <span>⌕</span>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуй изменить поисковый запрос или фильтры.</p>
+        </div>
+      </section>
+
+      <section id="page-deadlines" class="page hidden">
+        <div class="page-heading">
+          <p class="eyebrow dark-eyebrow">STAY ON TRACK</p>
+          <h1>Трекер дедлайнов</h1>
+          <p class="muted">Следи за сроками и планируй участие заранее.</p>
+        </div>
+        <div class="notice">
+          <strong>Совет:</strong> проверяй сроки на официальных сайтах.
+          В будущем платформа сможет отправлять автоматические напоминания.
+        </div>
+        <div id="all-deadlines" class="program-list"></div>
+      </section>
+
+      <section id="page-collections" class="page hidden">
+        <div class="page-heading">
+          <p class="eyebrow dark-eyebrow">YOUR PERSONAL ROADMAP</p>
+          <h1>Готовые подборки</h1>
+          <p class="muted">Маршруты развития на 1 и 3 месяца.</p>
+        </div>
+        <div class="collection-grid">
+          <article class="collection-card collection-blue">
+            <span class="collection-duration">30 ДНЕЙ</span>
+            <h2>Месяц открытий</h2>
+            <p>Изучи интересующую область, найди первую возможность
+              и начни формировать своё портфолио.</p>
+            <ul>
+              <li>Неделя 1 — выбери направление</li>
+              <li>Неделя 2 — изучи программы</li>
+              <li>Неделя 3 — подготовь заявку</li>
+              <li>Неделя 4 — подай заявку и зафиксируй результат</li>
+            </ul>
+            <button class="btn btn-yellow"
+              onclick="startCollection('month')">Начать маршрут</button>
+          </article>
+          <article class="collection-card collection-cream">
+            <span class="collection-duration">90 ДНЕЙ</span>
+            <h2>Исследовательский путь</h2>
+            <p>От идеи до собственного мини-исследования и презентации.</p>
+            <ul>
+              <li>Месяц 1 — вопрос, тема и обзор источников</li>
+              <li>Месяц 2 — методология и сбор данных</li>
+              <li>Месяц 3 — анализ, выводы и презентация</li>
+            </ul>
+            <button class="btn btn-primary"
+              onclick="startCollection('quarter')">Начать маршрут</button>
+          </article>
+          <article class="collection-card collection-white">
+            <span class="collection-duration">30 ДНЕЙ</span>
+            <h2>Конкурсный старт</h2>
+            <p>Подготовься к конкурсу или олимпиаде по выбранному предмету.</p>
+            <ul>
+              <li>Неделя 1 — выбери конкурс</li>
+              <li>Неделя 2 — составь план подготовки</li>
+              <li>Неделя 3 — практика и обратная связь</li>
+              <li>Неделя 4 — финальная проверка и подача</li>
+            </ul>
+            <button class="btn btn-primary"
+              onclick="startCollection('competition')">Начать маршрут</button>
+          </article>
+        </div>
+        <div class="section-heading">
+          <div>
+            <h2>Мой прогресс</h2>
+            <p class="muted">Отмечай шаги по мере выполнения.</p>
+          </div>
+        </div>
+        <div id="collection-progress" class="progress-list"></div>
+      </section>
+
+      <section id="page-portfolio" class="page hidden">
+        <div class="page-heading">
+          <p class="eyebrow dark-eyebrow">YOUR ACHIEVEMENTS</p>
+          <h1>Моё портфолио</h1>
+          <p class="muted">Собирай подтверждения своего опыта и достижений.</p>
+        </div>
+        <div class="notice">Добавляй только реальные достижения. Храни ссылки
+          на сертификаты и проекты, которыми готов поделиться.</div>
+        <form id="portfolio-form" class="panel form-grid">
+          <h3 class="full-width">Добавить достижение</h3>
+          <label>Название
+            <input name="title" required maxlength="120"
+              placeholder="Например, исследовательский проект">
+          </label>
+          <label>Тип
+            <select name="type">
+              <option>Исследование</option>
+              <option>Конкурс</option>
+              <option>Олимпиада</option>
+              <option>Волонтёрство</option>
+              <option>Курс</option>
+              <option>Стажировка</option>
+              <option>Другое</option>
+            </select>
+          </label>
+          <label>Дата
+            <input name="date" type="date">
+          </label>
+          <label>Ссылка на работу или сертификат
+            <input name="url" type="url" placeholder="https://...">
+          </label>
+          <label class="full-width">Описание
+            <textarea name="description" rows="3"
+              placeholder="Чему ты научился и чего достиг?"></textarea>
+          </label>
+          <button class="btn btn-primary full-width" type="submit">
+            + Сохранить достижение
+          </button>
+        </form>
+        <div id="portfolio-list" class="program-grid"></div>
+      </section>
+
+      <section id="page-profile" class="page hidden">
+        <div class="page-heading">
+          <p class="eyebrow dark-eyebrow">ABOUT YOU</p>
+          <h1>Мой профиль</h1>
+          <p class="muted">Расскажи о своих целях, чтобы лучше планировать развитие.</p>
+        </div>
+        <form id="profile-form" class="panel form-grid">
+          <label>Имя
+            <input name="name" required maxlength="80" placeholder="Твоё имя">
+          </label>
+          <label>Класс
+            <select name="grade">
+              <option value="">Выбери класс</option>
+              <option>7</option><option>8</option><option>9</option>
+              <option>10</option><option>11</option>
+            </select>
+          </label>
+          <label>Интересующее направление
+            <select name="interest">
+              <option value="">Выбери направление</option>
+              <option>Research</option><option>Technology</option>
+              <option>Business</option><option>Science</option>
+              <option>Arts</option><option>Social impact</option>
+              <option>Leadership</option>
+            </select>
+          </label>
+          <label>Цель на ближайшие 3 месяца
+            <input name="goal" maxlength="200"
+              placeholder="Например, подать заявку на исследовательскую программу">
+          </label>
+          <label class="full-width">Навыки
+            <input name="skills" maxlength="300"
+              placeholder="Исследования, письмо, Python, публичные выступления...">
+          </label>
+          <button class="btn btn-primary full-width" type="submit">
+            Сохранить профиль
+          </button>
+        </form>
+        <div class="notice">
+          Это демонстрационный профиль на данном устройстве.
+          Для общего школьного аккаунта потребуется серверная авторизация.
+        </div>
+      </section>
+
+      <section id="page-admin" class="page hidden">
+        <div class="page-heading">
+          <p class="eyebrow dark-eyebrow">SCHOOL TEAM</p>
+          <h1>Управление программами</h1>
+          <p class="muted">Добавляй возможности в демонстрационный каталог.</p>
+        </div>
+        <div class="notice warning">
+          <strong>Важно:</strong> эта форма пока не защищена авторизацией.
+          Не размещай приложение публично с ней без серверной проверки роли.
+        </div>
+        <form id="program-form" class="panel form-grid">
+          <h3 class="full-width">Добавить программу</h3>
+          <label>Название
+            <input name="title" required maxlength="140">
+          </label>
+          <label>Организатор
+            <input name="organizer" required maxlength="120">
+          </label>
+          <label>Направление
+            <select name="category">
+              <option value="Research">Исследования</option>
+              <option value="Competition">Конкурсы</option>
+              <option value="Olympiad">Олимпиады</option>
+              <option value="Scholarship">Гранты и стипендии</option>
+              <option value="Internship">Стажировки</option>
+              <option value="Summer school">Летние школы</option>
+              <option value="Volunteering">Волонтёрство</option>
+            </select>
+          </label>
+          <label>Формат
+            <select name="format">
+              <option>Online</option><option>Offline</option><option>Hybrid</option>
+            </select>
+          </label>
+          <label>Дедлайн
+            <input name="deadline" type="date">
+          </label>
+          <label>Классы
+            <select name="grades">
+              <option value="7-11">7–11 классы</option>
+              <option value="7-9">7–9 классы</option>
+              <option value="10-11">10–11 классы</option>
+            </select>
+          </label>
+          <label>Официальный сайт
+            <input name="url" type="url" placeholder="https://..." required>
+          </label>
+          <label>Контакт организатора
+            <input name="contact" maxlength="180"
+              placeholder="Официальная почта или страница">
+          </label>
+          <label class="full-width">Описание
+            <textarea name="description" rows="3" required></textarea>
+          </label>
+          <button class="btn btn-primary full-width" type="submit">
+            + Добавить программу
+          </button>
+        </form>
+        <div class="section-heading">
+          <h2>Каталог на модерации</h2>
+        </div>
+        <div id="admin-programs" class="program-list"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Opportunity Hub</span>
+        <span>Explore. Learn. Grow.</span>
+        <span>School community platform</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
